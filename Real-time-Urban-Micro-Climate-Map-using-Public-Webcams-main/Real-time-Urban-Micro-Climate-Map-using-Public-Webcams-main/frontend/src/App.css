@@ -1,0 +1,178 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+.app-header {
+  padding: 1rem;
+  background-color: #1a1a1a;
+  border-bottom: 1px solid #333;
+  text-align: center;
+  color: white;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.map-container {
+  flex: 1;
+  width: 100%;
+  position: relative;
+  z-index: 0;
+}
+
+.popup-content {
+  color: #333;
+}
+
+.status-connected {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.status-disconnected {
+  color: #f44336;
+  font-weight: bold;
+}
+
+.stats {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.stats p {
+  margin: 0.2rem 0;
+}
+
+.legend {
+  position: absolute;
+  bottom: 30px;
+  right: 10px;
+  z-index: 1000;
+  background: white;
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  color: #333;
+}
+
+.legend h4 {
+  margin: 0 0 5px 0;
+  font-size: 1rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+  display: inline-block;
+}
+
+.dot.sun { background: #ffeb3b; }
+.dot.shadow { background: #333; }
+.dot.wet { background: #2196f3; }
+
+/* ⭐ FINAL WORKING SELECTORS */
+
+/* YELLOW (corrected — true yellow) */
+.leaflet-marker-icon.yellow-icon {
+  filter: hue-rotate(90deg) saturate(350%) brightness(1.6) !important;
+}
+
+/* BLACK */
+.leaflet-marker-icon.black-icon {
+  filter: grayscale(100%) brightness(0.2) !important;
+}
+
+/* Base marker shape */
+.pin .pin-shape {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 0 4px rgba(0,0,0,0.4);
+}
+
+/* Marker tail */
+.pin .pin-shape::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 12px solid;
+}
+/* --- GOOGLE MAPS STYLE LOCATION PIN --- */
+
+.gmap-pin {
+  position: relative;
+  width: 32px;
+  height: 48px;
+  transform: translate(-50%, -100%);
+}
+
+/* The round head */
+.gmap-pin::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  background: #1e90ff; /* default blue */
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* The sharp tail */
+.gmap-pin::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 20px solid #1e90ff; /* default blue */
+  filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3));
+}
+
+/* --- COLOR VARIANTS --- */
+
+/* BLUE (default) */
+.gmap-pin-blue::before { background: #1e90ff; }
+.gmap-pin-blue::after { border-top-color: #1e90ff; }
+
+/* YELLOW (Sun) */
+.gmap-pin-yellow::before { background: #ffeb3b; }
+.gmap-pin-yellow::after { border-top-color: #ffeb3b; }
+
+/* BLACK (Shadow) */
+.gmap-pin-black::before { background: #000; }
+.gmap-pin-black::after { border-top-color: #000; }
+
+
+
+.popup-label {
+  text-align: center;
+  margin: 6px 0 8px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #444;
+}
